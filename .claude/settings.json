@@ -40,18 +40,6 @@
 		"deny": []
 	},
 	"hooks": {
-		"SessionStart": [
-			{
-				"matcher": "cli",
-				"hooks": [
-					{
-						"type": "command",
-						"command": "bash .claude/hooks/load-env.sh",
-						"timeout": 10000
-					}
-				]
-			}
-		],
 		"PreToolUse": [
 			{
 				"matcher": "Edit|MultiEdit|Write",
@@ -70,7 +58,7 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "fp=$(echo \"$CLAUDE_TOOL_INPUT\" | jq -r '.file_path // .path // empty' 2>/dev/null); [ -z \"$fp\" ] && exit 0; case \"$fp\" in *.ts|*.js|*.svelte|*.json|*.css|*.html) npx @biomejs/biome check --write \"$fp\" 2>/dev/null || true;; esac",
+						"command": "fp=$(echo \"$CLAUDE_TOOL_INPUT\" | jq -r '.file_path // .path // empty' 2>/dev/null); [ -z \"$fp\" ] && exit 0; case \"$fp\" in *.ts|*.js|*.svelte|*.json|*.css|*.html) pnpm exec biome check --write \"$fp\" 2>/dev/null || true;; esac",
 						"timeout": 15000
 					}
 				]

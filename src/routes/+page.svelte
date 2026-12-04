@@ -1,8 +1,8 @@
 <script lang="ts">
-import { base } from '$app/paths';
-import Hero from '$components/Hero.svelte';
-import ProjectCard from '$components/ProjectCard.svelte';
-import { getFeaturedProjects, getNonFeaturedProjects } from '$data/projects';
+import Hero from '#lib/components/Hero.svelte';
+import ProjectCard from '#lib/components/ProjectCard.svelte';
+import { getFeaturedProjects, getNonFeaturedProjects } from '#lib/data/projects.js';
+import { resolve } from '$app/paths';
 
 const featured = getFeaturedProjects();
 const others = getNonFeaturedProjects();
@@ -34,7 +34,7 @@ const others = getNonFeaturedProjects();
 		<h2 id="projects-heading" class="font-display text-xl font-bold tracking-tight">All Projects</h2>
 		<div class="h-px flex-1 bg-(--color-border)"></div>
 		<a
-			href="{base}/projects"
+			href={resolve('/projects')}
 			class="text-sm font-medium text-(--color-text-muted) transition-colors hover:text-(--color-primary)"
 		>
 			View all

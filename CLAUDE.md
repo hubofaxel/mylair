@@ -23,7 +23,7 @@ Axel's Lab — personal portfolio site. SvelteKit + Svelte 5 + Tailwind 4 + Type
 | Styling | Tailwind CSS 4 (via @tailwindcss/vite) |
 | Language | TypeScript (strict) |
 | Output | Static site (adapter-static) |
-| Formatter/Linter | Biome 2.4 (NOT Prettier, NOT ESLint) |
+| Formatter/Linter | Biome 2.6 |
 | Package manager | pnpm |
 | Deployment | GitHub Pages via Actions |
 
@@ -34,9 +34,9 @@ Push to `main` triggers `.github/workflows/deploy.yml`:
 2. Upload dist/ as GitHub Pages artifact
 3. Deploy to https://hubofaxel.github.io/mylair/
 
-**Base path**: The site runs at `/mylair/` subpath. `svelte.config.js` reads `BASE_PATH` env var.
-- All internal links must use `{base}` from `$app/paths` (e.g., `href="{base}/projects"`)
-- All image `src` from data must use `{base}` prefix (e.g., `src="{base}{project.icon}"`)
+**Base path**: The site runs at `/mylair/` subpath. `vite.config.ts` reads `BASE_PATH` env var.
+- All internal links must use `resolve` from `$app/paths` (e.g., `href={resolve('/projects')}`)
+- All image `src` from data must use `asset` from `$app/paths` (e.g., `src={asset(project.icon)}`)
 - Local dev has no base path — `BASE_PATH` is only set in the CI workflow
 
 ## Rules
@@ -61,8 +61,8 @@ mylair/
 │   ├── app.css           # Tailwind entry + @theme design tokens
 │   ├── app.d.ts          # TypeScript app types
 │   ├── lib/
-│   │   ├── components/   # Svelte 5 components ($components alias)
-│   │   └── data/         # Typed data modules ($data alias)
+│   │   ├── components/   # Svelte 5 components (#lib/components)
+│   │   └── data/         # Typed data modules (#lib/data)
 │   └── routes/
 │       ├── +layout.svelte    # Root layout (header, footer)
 │       ├── +layout.ts        # prerender = true

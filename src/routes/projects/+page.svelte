@@ -1,6 +1,6 @@
 <script lang="ts">
-import ProjectCard from '$components/ProjectCard.svelte';
-import { projects } from '$data/projects';
+import ProjectCard from '#lib/components/ProjectCard.svelte';
+import { projects } from '#lib/data/projects.js';
 </script>
 
 <svelte:head>
