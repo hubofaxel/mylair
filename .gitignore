@@ -37,3 +37,6 @@ coverage/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Independent Ship Game checkout in this workspace
+/sg/
