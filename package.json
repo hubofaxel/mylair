@@ -8,16 +8,19 @@
     "node": ">=26.14.0"
   },
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "bash scripts/vite.sh dev",
+    "build": "bash scripts/vite.sh build",
+    "preview": "bash scripts/vite.sh preview",
     "prepare": "svelte-kit sync",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "format": "biome format --write .",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "validate": "biome check . && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && vite build"
+    "validate": "pnpm lint && pnpm check && pnpm build",
+    "build:pages": "BASE_PATH=${BASE_PATH-/mylair} pnpm build",
+    "smoke:pages": "node scripts/observe-pages.mjs",
+    "observe": "pnpm build:pages && pnpm smoke:pages"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
@@ -27,6 +30,8 @@
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
+    "playwright": "1.65.2",
+    "sirv": "3.0.2",
     "svelte": "^5.60.1",
     "svelte-check": "^4.7.9",
     "tailwindcss": "^4.3.5",
@@ -35,5 +40,9 @@
   },
   "imports": {
     "#lib/*": "./src/lib/*"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource-variable/instrument-sans": "5.3.0"
   }
 }

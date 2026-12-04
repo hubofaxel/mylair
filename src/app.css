@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
 
 /*
  * Axel's Lab — Design Tokens
@@ -31,8 +33,8 @@
 	--color-accent-red: #f87171;
 
 	/* Typography */
-	--font-display: "Bricolage Grotesque", system-ui, sans-serif;
-	--font-sans: "Instrument Sans", system-ui, sans-serif;
+	--font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+	--font-sans: "Instrument Sans Variable", system-ui, sans-serif;
 
 	/* Spacing */
 	--spacing-page: clamp(1.25rem, 5vw, 2.5rem);
