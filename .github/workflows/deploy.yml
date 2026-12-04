@@ -1,43 +1,63 @@
 name: Deploy to GitHub Pages
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6.1.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '20'
-          cache: 'pnpm'
+          node-version: 26.14.0
+          cache: "pnpm"
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build
-        run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+
+      - name: Validate and build for Pages
+        run: pnpm validate
         env:
           BASE_PATH: /mylair
 
-      - uses: actions/upload-pages-artifact@v3
+      - run: pnpm smoke:pages
+      - name: Save build and browser diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: portfolio-pages-diagnostics
+          path: |
+            .dev-logs/vite-build-*
+            .dev-logs/runtime-*.jsonl
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: dist
 
   deploy:
+    if: github.event_name == 'push'
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -45,4 +65,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1

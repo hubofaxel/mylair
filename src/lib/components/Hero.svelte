@@ -1,5 +1,5 @@
 <script lang="ts">
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 </script>
 
 <section
@@ -34,7 +34,7 @@ import { base } from '$app/paths';
 
 		<div class="animate-slide-up delay-3 mt-8 flex flex-wrap gap-3">
 			<a
-				href="{base}/projects"
+				href={resolve('/projects')}
 				class="inline-flex items-center gap-2 rounded-(--radius-md) bg-(--color-primary) px-5 py-2.5 text-sm font-bold text-(--color-bg) transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_24px_rgba(34,211,167,0.3)]"
 			>
 				View Projects
@@ -43,7 +43,7 @@ import { base } from '$app/paths';
 				</svg>
 			</a>
 			<a
-				href="{base}/about"
+				href={resolve('/about')}
 				class="inline-flex items-center rounded-(--radius-md) border border-(--color-border) bg-white/5 px-5 py-2.5 text-sm font-semibold text-(--color-text) transition-colors hover:border-(--color-border-hover) hover:bg-white/8"
 			>
 				About Me

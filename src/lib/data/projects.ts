@@ -1,3 +1,5 @@
+import type { AssetPath } from '$app/types';
+
 export type ProjectStatus = 'in-progress' | 'complete' | 'planned';
 export type ProjectCategory = 'coding' | 'science' | 'writing';
 
@@ -7,9 +9,9 @@ export interface Project {
 	category: ProjectCategory;
 	status: ProjectStatus;
 	featured: boolean;
-	icon: string | null;
+	icon: AssetPath | null;
 	iconEmoji: string | null;
-	banner: string | null;
+	banner: AssetPath | null;
 	summary: string;
 	description: string;
 	tech: string[];
@@ -24,9 +26,9 @@ export const projects: Project[] = [
 		category: 'coding',
 		status: 'in-progress',
 		featured: true,
-		icon: '/images/ship-game/logo-mark.png',
+		icon: 'images/ship-game/logo-mark.png',
 		iconEmoji: null,
-		banner: '/images/ship-game/og-image.png',
+		banner: 'images/ship-game/og-image.png',
 		summary: 'Arcade space shooter built with Phaser 4 and SvelteKit.',
 		description:
 			'A web-first arcade shooter with pixel art graphics, AI-generated sprites and audio, and data-driven gameplay. Play in the browser or install as a PWA. Built with a modern monorepo stack: SvelteKit for the app shell, Phaser 4 for the game engine, and Zod schemas for all game content.',
